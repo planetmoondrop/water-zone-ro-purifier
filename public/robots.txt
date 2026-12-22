@@ -1,0 +1,9 @@
+# https://waterzonebelgavi.in/robots.txt
+User-agent: *
+Allow: /
+
+# Sitemap
+Sitemap: https://waterzonebelgavi.in/sitemap.xml
+
+# Disallow thin / utility paths if any appear later
+Disallow: /api/

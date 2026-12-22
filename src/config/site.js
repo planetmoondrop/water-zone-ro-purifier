@@ -4,6 +4,8 @@ export const SITE = {
   tagline: "RO Purifier · Belgavi",
   city: "Belgavi",
   established: 2014,
+  /** Production site origin — used for canonical URLs, sitemap & Open Graph */
+  url: "https://waterzonebelgavi.in",
   rating: {
     score: 4.8,
     count: 2000,
@@ -17,8 +19,20 @@ export const SITE = {
     "Tilak chowk, Ramling Khind Galli, Raviwar Peth, Belgavi, Karnataka 590001",
   addressShort: "Raviwar Peth, Belgavi",
   hours: "Mon – Sun · 8:30 AM – 9:00 PM",
-  instagram: "https://www.instagram.com/waterzone.belagavi/",
-  instagramHandle: "@waterzone.belagavi",
+  instagram: "https://www.instagram.com/water_zone_ro_purifiers_",
+  instagramHandle: "@water_zone_ro_purifiers_",
+  /** Default share / OG image (absolute URL preferred) */
+  ogImage: "/Water-Drop-Purifier-Logo.png",
+};
+
+export const SEO = {
+  defaultTitle:
+    "Water Zone RO Purifier | RO, UV & UF Water Purifiers in Belgavi",
+  titleTemplate: "%s | Water Zone RO Purifier",
+  defaultDescription:
+    "Water Zone RO Purifier — genuine RO, UV, UF, alkaline & water softener systems in Belgavi, Karnataka. Free water testing, same-day installation and expert after-sales service.",
+  keywords:
+    "RO purifier Belgavi, water purifier Belagavi, UV UF RO, water softener Belgavi, alkaline water purifier, AMC water purifier, free water test Belgavi, Water Zone RO",
 };
 
 export const wa = (message) =>
@@ -126,17 +140,17 @@ export const IMAGES = {
   about:
     "https://images.unsplash.com/photo-1624948465121-96e87ae34a87?crop=entropy&cs=srgb&fm=jpg&w=1200&q=80",
   gallery: [
+    { src: "/water-softener.jpeg", alt: "Water softener setup" },
     {
-      src: "/gallery/install-1.jpg",
-      alt: "RO purifier installation in a kitchen",
-    },
-    { src: "/gallery/install-2.jpg", alt: "Water softener setup" },
-    {
-      src: "/gallery/before-after.jpg",
+      src: "/karwar-setup.mp4",
       alt: "Filter before and after service",
     },
-    { src: "/gallery/service.jpg", alt: "Technician servicing a purifier" },
-    { src: "/gallery/plant.jpg", alt: "Commercial water plant install" },
+    {
+      src: "/happy-customer.jpeg",
+      alt: "RO purifier installation in a kitchen",
+    },
+    { src: "/camp.mp4", alt: "Commercial water plant install" },
+    { src: "/margoa goa.mp4", alt: "Technician servicing a purifier" },
   ],
 };
 

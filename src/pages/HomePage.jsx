@@ -26,6 +26,8 @@ import { fetchProducts } from "../lib/api";
 import { SITE, WA, IMAGES, PROCESS_STEPS, APART, TABS } from "../config/site";
 import { Button } from "../components/ui/button";
 import WorkGallery from "@/components/WorkGallery";
+import Seo, { LocalBusinessJsonLd } from "@/components/Seo";
+import PurifierHero from "@/components/purifier/PurifierHero";
 
 const ACTION_CARDS = [
   {
@@ -294,8 +296,9 @@ function Hero() {
           <div className="pointer-events-none absolute -inset-[35%] bg-[radial-gradient(closest-side,rgba(56,140,255,0.17),rgba(56,140,255,0.06)_55%,transparent)]" />
 
           {/* Clipped box: hides Sketchfab's title bar, buttons and logo. */}
-          <div className="absolute inset-0 overflow-hidden">
-            <PurifierModel />
+          <div className="absolute inset-0 overflow-hidden flex items-center">
+            {/* <PurifierModel /> */}
+            <PurifierHero height={640} autoplay={false} />
           </div>
         </motion.div>
       </div>
@@ -789,6 +792,8 @@ function ClosingBanner() {
 export default function HomePage() {
   return (
     <>
+      <Seo path="/" />
+      <LocalBusinessJsonLd />
       <Hero />
       <EditorialMarquee />
       {/* <TabsSection /> */}

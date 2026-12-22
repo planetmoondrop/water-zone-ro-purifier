@@ -17,6 +17,7 @@ import CtaBanner from "../components/CtaBanner";
 import { MaskedLine, Reveal } from "../components/Reveal";
 import { fetchProducts } from "../lib/api";
 import { CATEGORIES, IMAGES, SITE, TDS_BANDS, WA } from "../config/site";
+import Seo from "../components/Seo";
 import { Button } from "../components/ui/button";
 import {
   Select,
@@ -173,6 +174,11 @@ export default function ProductsPage() {
 
   return (
     <>
+      <Seo
+        title={`Water Purifiers in ${SITE.city}`}
+        description={`Browse genuine RO, UV, UF, alkaline & water softener systems in ${SITE.city}. Free installation and same-day service across Karnataka.`}
+        path="/products"
+      />
       <section
         className="relative overflow-hidden bg-navy noise"
         data-testid="products-hero"

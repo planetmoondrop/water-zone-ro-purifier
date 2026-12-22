@@ -12,6 +12,7 @@ import {
 import CtaBanner from "../components/CtaBanner";
 import { Reveal, MaskedLine, SectionHeading } from "../components/Reveal";
 import { SERVICES, AMC_PLANS, IMAGES, WA, SITE } from "../config/site";
+import Seo from "../components/Seo";
 import { Button } from "../components/ui/button";
 
 const ICONS = { FlaskConical, Wrench, ShieldCheck, RefreshCw, Building2 };
@@ -19,6 +20,11 @@ const ICONS = { FlaskConical, Wrench, ShieldCheck, RefreshCw, Building2 };
 export default function ServicesPage() {
   return (
     <>
+      <Seo
+        title={`Water Purifier Service & AMC in ${SITE.city}`}
+        description={`Free water testing, installation, filter service and AMC plans from Water Zone in ${SITE.city}. Same-day technician visits with genuine spares.`}
+        path="/services"
+      />
       <section
         className="relative overflow-hidden bg-navy noise"
         data-testid="services-hero"

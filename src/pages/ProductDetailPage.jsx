@@ -17,6 +17,7 @@ import ProductCard from "../components/ProductCard";
 import { Reveal } from "../components/Reveal";
 import { fetchProduct, fetchProducts } from "../lib/api";
 import { SITE, WA } from "../config/site";
+import Seo from "../components/Seo";
 import { Button } from "../components/ui/button";
 import { Skeleton } from "../components/ui/skeleton";
 
@@ -70,6 +71,12 @@ export default function ProductDetailPage() {
   if (missing || !p)
     return (
       <div className="mx-auto max-w-2xl px-4 pt-40 pb-32 text-center">
+        <Seo
+          title="Product not found"
+          description="This purifier may have been renamed or retired from our catalogue."
+          path={`/products/${slug}`}
+          noindex
+        />
         <h1 className="font-display text-3xl font-bold text-navy">
           We couldn't find that purifier.
         </h1>
@@ -87,6 +94,32 @@ export default function ProductDetailPage() {
 
   return (
     <>
+      <Seo
+        title={`${p.name} in ${SITE.city}`}
+        description={
+          p.description?.slice(0, 155) ||
+          `${p.name} — ${p.category} water purifier available from Water Zone in ${SITE.city}. Enquire for price and free installation.`
+        }
+        path={`/products/${p.slug}`}
+        image={p.image}
+        type="product"
+        jsonLd={{
+          "@context": "https://schema.org",
+          "@type": "Product",
+          name: p.name,
+          description: p.description,
+          image: p.image,
+          brand: { "@type": "Brand", name: SITE.name },
+          category: p.category,
+          offers: {
+            "@type": "Offer",
+            url: `${SITE.url}/products/${p.slug}`,
+            priceCurrency: "INR",
+            availability: "https://schema.org/InStock",
+            seller: { "@type": "Organization", name: SITE.name },
+          },
+        }}
+      />
       <section
         className="pt-28 lg:pt-36 pb-16"
         data-testid="product-detail-page"

@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
 import { Instagram, ArrowUpRight, X } from "lucide-react";
 import { SITE, IMAGES } from "../config/site";
@@ -7,6 +7,7 @@ import { Button } from "./ui/button";
 export default function WorkGallery() {
   const [active, setActive] = useState(null);
   const gallery = IMAGES.gallery ?? [];
+  const videoRefs = useRef([]);
 
   useEffect(() => {
     if (!active) return;
@@ -18,6 +19,29 @@ export default function WorkGallery() {
       document.body.style.overflow = "";
     };
   }, [active]);
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach(({ target, isIntersecting }) => {
+          const video = target;
+
+          if (isIntersecting) {
+            video.play().catch(() => {});
+          } else {
+            video.pause();
+          }
+        });
+      },
+      { threshold: 0.5 },
+    );
+
+    videoRefs.current.forEach((video) => {
+      if (video) observer.observe(video);
+    });
+
+    return () => observer.disconnect();
+  }, [gallery]);
 
   return (
     <section
@@ -52,7 +76,7 @@ export default function WorkGallery() {
           <p className="mt-5 text-sm sm:text-base leading-relaxed text-white/70">
             We post job-site reels, before/after setups, filter tips and
             day-to-day service across {SITE.city}. Follow{" "}
-            <span className="font-medium text-white">
+            <span className="font-medium text-teal-300">
               {SITE.instagramHandle}
             </span>{" "}
             for the full feed — videos, updates and more.
@@ -74,24 +98,51 @@ export default function WorkGallery() {
             className="mt-12 grid grid-flow-dense auto-rows-[10rem] grid-cols-2 gap-3 sm:auto-rows-[13rem] md:grid-cols-4"
             data-testid="work-gallery-grid"
           >
-            {gallery.map((item, i) => (
-              <button
-                key={item.src}
-                type="button"
-                onClick={() => setActive(item)}
-                aria-label={`View photo: ${item.alt}`}
-                className={`group overflow-hidden rounded-2xl focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-300 ${
-                  i === 0 ? "col-span-2 row-span-2" : ""
-                }`}
-              >
-                <img
-                  src={item.src}
-                  alt={item.alt}
-                  loading="lazy"
-                  className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105 motion-reduce:transition-none"
-                />
-              </button>
-            ))}
+            {gallery.map((item, i) => {
+              const isVideo = /\.(mp4|webm|ogg)$/i.test(item.src);
+
+              return (
+                <button
+                  key={item.src}
+                  type="button"
+                  onClick={() => setActive(item)}
+                  aria-label={`View ${isVideo ? "video" : "photo"}: ${item.alt}`}
+                  className={`group relative overflow-hidden rounded-2xl focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-300 ${
+                    i === 0 ? "col-span-2 row-span-2" : ""
+                  }`}
+                >
+                  {isVideo ? (
+                    <video
+                      ref={(el) => {
+                        videoRefs.current[i] = el;
+                      }}
+                      src={item.src}
+                      muted
+                      loop
+                      playsInline
+                      preload="none"
+                      onContextMenu={(e) => e.preventDefault()}
+                      className="h-full w-full object-cover"
+                    />
+                  ) : (
+                    <img
+                      src={item.src}
+                      alt={item.alt}
+                      loading="lazy"
+                      className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105 motion-reduce:transition-none"
+                    />
+                  )}
+
+                  {isVideo && (
+                    <span className="absolute inset-0 flex items-center justify-center">
+                      <span className="rounded-lg bg-black/50 p-3 px-4 text-white">
+                        ▶
+                      </span>
+                    </span>
+                  )}
+                </button>
+              );
+            })}
           </div>
         )}
       </div>
@@ -107,17 +158,36 @@ export default function WorkGallery() {
           <button
             type="button"
             autoFocus
-            aria-label="Close photo"
+            aria-label="Close"
             className="absolute right-4 top-4 rounded-full bg-white/10 p-2 text-white hover:bg-white/20"
           >
             <X className="h-5 w-5" />
           </button>
-          <img
-            src={active.src}
-            alt={active.alt}
-            className="max-h-[85vh] max-w-full rounded-xl object-contain"
-            onClick={(e) => e.stopPropagation()}
-          />
+
+          {/\.(mp4|webm|ogg)$/i.test(active.src) ? (
+            <video
+              src={active.src}
+              autoPlay
+              loop
+              muted
+              playsInline
+              controls={false}
+              disablePictureInPicture
+              disableRemotePlayback
+              onContextMenu={(e) => e.preventDefault()}
+              className="max-h-[85vh] max-w-full rounded-xl object-contain"
+              onClick={(e) => e.stopPropagation()}
+            />
+          ) : (
+            <img
+              src={active.src}
+              alt={active.alt}
+              draggable={false}
+              onContextMenu={(e) => e.preventDefault()}
+              className="max-h-[85vh] max-w-full rounded-xl object-contain"
+              onClick={(e) => e.stopPropagation()}
+            />
+          )}
         </div>
       )}
     </section>

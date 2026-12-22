@@ -3,6 +3,7 @@ import { MessageCircle, Phone, Mail, MapPin, Clock, Store } from "lucide-react";
 import { toast } from "sonner";
 import { MaskedLine, Reveal } from "../components/Reveal";
 import { SITE, WA, LOCALITIES } from "../config/site";
+import Seo from "../components/Seo";
 import { Button } from "../components/ui/button";
 import { Input } from "../components/ui/input";
 import { Textarea } from "../components/ui/textarea";
@@ -45,6 +46,11 @@ export default function ContactPage() {
 
   return (
     <>
+      <Seo
+        title={`Contact Water Zone in ${SITE.city}`}
+        description={`Get a free quote, book a water test or schedule service. Call, WhatsApp or visit Water Zone at ${SITE.addressShort}.`}
+        path="/contact"
+      />
       <section
         className="relative overflow-hidden bg-navy noise"
         data-testid="contact-hero"

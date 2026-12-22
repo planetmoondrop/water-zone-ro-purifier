@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import { Reveal, MaskedLine } from "../components/Reveal";
 import { SITE } from "../config/site";
+import Seo from "../components/Seo";
 import { Button } from "../components/ui/button";
 
 const CONTENT = {
@@ -64,8 +65,14 @@ const CONTENT = {
 
 export function LegalPage({ kind }) {
   const c = CONTENT[kind] || CONTENT.terms;
+  const path = kind === "privacy" ? "/privacy" : "/terms";
   return (
     <section className="pt-28 lg:pt-36 pb-24" data-testid="legal-page">
+      <Seo
+        title={c.title}
+        description={c.intro}
+        path={path}
+      />
       <div className="mx-auto max-w-3xl px-4 sm:px-6">
         <p className="text-xs font-semibold uppercase tracking-[0.22em] text-teal-600">
           Legal
@@ -105,6 +112,7 @@ export function NotFoundPage() {
       className="grid min-h-[70vh] place-items-center px-4 pt-24"
       data-testid="not-found-page"
     >
+      <Seo title="Page not found" path="/404" noindex />
       <div className="text-center">
         <p className="font-display text-7xl sm:text-8xl font-bold text-stroke-navy select-none">
           404

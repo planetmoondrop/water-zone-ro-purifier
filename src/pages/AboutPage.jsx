@@ -10,6 +10,7 @@ import StatsStrip from "../components/StatsStrip";
 import CtaBanner from "../components/CtaBanner";
 import { Reveal, MaskedLine, SectionHeading } from "../components/Reveal";
 import { IMAGES, LOCALITIES, SITE, WA } from "../config/site";
+import Seo from "../components/Seo";
 
 const VALUES = [
   {
@@ -37,6 +38,11 @@ const VALUES = [
 export default function AboutPage() {
   return (
     <>
+      <Seo
+        title={`About Water Zone — ${SITE.city}'s Water Experts`}
+        description={`Since ${SITE.established}, Water Zone has helped families and businesses in ${SITE.city} choose genuine RO, UV & UF purifiers with honest pricing and local service.`}
+        path="/about"
+      />
       <section
         className="relative overflow-hidden bg-navy noise"
         data-testid="about-hero"
