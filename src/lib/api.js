@@ -1,6 +1,19 @@
 import catalog from "@/data/products.json";
 
-const PRODUCTS = catalog.products;
+/** Unique catalogue images used to pad single-image products into a multi-view gallery. */
+const IMAGE_POOL = [
+  ...new Set(catalog.products.map((p) => p.image).filter(Boolean)),
+];
+
+function withGallery(p) {
+  if (Array.isArray(p.images) && p.images.length) {
+    return { ...p, images: p.images };
+  }
+  const extras = IMAGE_POOL.filter((u) => u !== p.image).slice(0, 3);
+  return { ...p, images: [p.image, ...extras].filter(Boolean) };
+}
+
+const PRODUCTS = catalog.products.map(withGallery);
 
 const TDS_RANGES = {
   low: [0, 300],

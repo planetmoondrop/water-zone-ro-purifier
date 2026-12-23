@@ -20,6 +20,7 @@ import { SITE, WA } from "../config/site";
 import Seo from "../components/Seo";
 import { Button } from "../components/ui/button";
 import { Skeleton } from "../components/ui/skeleton";
+import ProductGallery from "@/components/ProductGallery";
 
 const inr = (n) => `₹${n.toLocaleString("en-IN")}`;
 
@@ -161,6 +162,7 @@ export default function ProductDetailPage() {
                   className="aspect-[4/3] w-full object-cover"
                   data-testid="product-detail-image"
                 />
+                {/* <ProductGallery images={[p.image]} /> */}
                 <div className="absolute inset-0 bg-gradient-to-t from-navy/40 via-transparent to-transparent" />
                 <div className="absolute top-4 left-4 flex flex-col gap-2 items-start">
                   <span className="rounded-full bg-navy/85 px-3.5 py-1.5 text-xs font-semibold text-white backdrop-blur">
