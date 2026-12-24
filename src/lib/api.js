@@ -48,7 +48,19 @@ function filterProducts(params = {}) {
   let items = PRODUCTS.slice();
 
   if (categories.length) {
-    items = items.filter((p) => categories.includes(p.category));
+    items = items.filter((p) => {
+      const productCategories = Array.isArray(p.category)
+        ? p.category
+        : splitCsv(p.category);
+
+      return categories.some((category) =>
+        productCategories.some(
+          (productCategory) =>
+            productCategory.trim().toLowerCase() ===
+            category.trim().toLowerCase(),
+        ),
+      );
+    });
   }
   if (sources.length) {
     items = items.filter((p) =>
